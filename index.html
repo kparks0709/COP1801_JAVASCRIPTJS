@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif; 
+      line-height: 1.5;               /* Adds spacing for readability */
+    }
+
+    h1, h2 {
+      font-family: Georgia, serif;   
+      color: #2c3e50;                  /* Professional color */
+    }
+
+    #results {
+      font-family: 'Courier New', monospace; 
+      background-color: #f9f9f9;            /* Subtle background for output */
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+  </style>
+  
+  <title>Module 3: JavaScript Program Basics</title>
+</head>
+<body>
+  <h1>Module 3: JavaScript Program Basics</h1>
+  <div id="results"></div>
+
+  <script>
+    // Get the div where we will show results
+    let results = document.getElementById("results");
+
+    // --- For loop: Count 0 to 10 and check odd/even ---
+    results.innerHTML += "<h2>Odd/Even Number Check</h2>";
+    results.innerHTML += "<p>Here’s a simple loop from 0 to 10:</p>";
+    for (let currentNumber = 0; currentNumber <= 10; currentNumber++) {
+      if (currentNumber % 2 === 0) {
+        results.innerHTML += "The number " + currentNumber + " is even.<br>";
+      } else {
+        results.innerHTML += "The number " + currentNumber + " is odd.<br>";
+      }
+    }
+
+    // --- Ask the user for a number between 5 and 20 ---
+    results.innerHTML += "<h2>User Input Counter</h2>";
+    results.innerHTML += "<p>Now, let’s count up to a number you choose.</p>";
+    let myNum;
+    do {
+      myNum = parseInt(prompt("Please enter a number between 5 and 20:"), 10);
+    } while (isNaN(myNum) || myNum < 5 || myNum > 20);
+
+    // --- Do/while loop counting to the user's number ---
+    let totalCounter = 1;
+    do {
+      results.innerHTML += "Counter is: " + totalCounter + "<br>";
+      totalCounter++;
+    } while (totalCounter <= myNum);
+
+    // --- Array of subjects ---
+    results.innerHTML += "<h2>Subjects List</h2>";
+    let courseSubjects = ["Accounting", "Algebra", "Programming", "Art", "Data Analytics"];
+
+    // Display subjects one by one using forEach
+    results.innerHTML += "<p>Subjects individually:</p>";
+    courseSubjects.forEach(function(subject) {
+      results.innerHTML += subject + "<br>";
+    });
+
+    // Display subjects all together in one line
+    results.innerHTML += "<p>Subjects in one line:</p>";
+    results.innerHTML += courseSubjects.join(", ");
+  </script>
+</body>
+</html>
